@@ -2,6 +2,7 @@ import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
+import Todo from './Todo';
 import { useState } from 'react';
 
 function App() {
@@ -22,8 +23,8 @@ function App() {
           <Button variant="primary">입력</Button>
         </Form>
         <hr />
-        {todo.map((item) => (
-          <Todo data={item} />
+        {todo.map((item, idx) => (
+          <Todo key={idx} data={item} />
         ))}
       </div>
     </>
