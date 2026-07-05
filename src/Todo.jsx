@@ -2,10 +2,11 @@ import { useState, useRef } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 
-export default function Todo({ data, checkUpdate, deleteTodo }) {
+export default function Todo({ data, checkUpdate, deleteTodo, updateTodo }) {
   const [isChecked, setIsChecked] = useState(data.checked);
   const [mode, setMode] = useState('read');
   const inputRef = useRef(null);
+  const [title, setTitle] = useState(data.title);
 
   const handleChecked = () => {
     const value = !isChecked;
@@ -25,6 +26,9 @@ export default function Todo({ data, checkUpdate, deleteTodo }) {
 
   const changeToEdit = () => {
     setMode('edit');
+  };
+  const changeToRead = () => {
+    setMode('read');
   };
 
   return (
@@ -51,19 +55,19 @@ export default function Todo({ data, checkUpdate, deleteTodo }) {
         <Form
           onSubmit={(e) => {
             e.preventDefault();
-            addTodo(e.target.todo.value);
+            updateTodo(data.id, e.target.todo.value);
             inputRef.current.value = '';
             // e.target.reset();
           }}
         >
           <Form.Group className="mb-3" controlId="todoInput">
-            <Form.Control ref={inputRef} type="text" name="todo" placeholder="할 일을 입력하세요" />
+            <Form.Control ref={inputRef} type="text" name="todo" value={title} onChange={handleChange} />
           </Form.Group>
           <div className="d-flex gap-2">
             <Button type="submit" variant="primary" size="sm">
               입력
             </Button>
-            <Button type="button" variant="secondary" size="sm">
+            <Button type="button" variant="secondary" size="sm" onClick={changeToRead}>
               취소
             </Button>
           </div>
