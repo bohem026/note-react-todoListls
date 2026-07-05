@@ -30,6 +30,9 @@ export default function Todo({ data, checkUpdate, deleteTodo, updateTodo }) {
   const changeToRead = () => {
     setMode('read');
   };
+  const handleChange = (e) => {
+    setTitle(e.target.value);
+  };
 
   return (
     <>
@@ -55,7 +58,7 @@ export default function Todo({ data, checkUpdate, deleteTodo, updateTodo }) {
         <Form
           onSubmit={(e) => {
             e.preventDefault();
-            updateTodo(data.id, e.target.todo.value);
+            updateTodo(data.id, title);
             inputRef.current.value = '';
             // e.target.reset();
           }}
