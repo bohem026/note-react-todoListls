@@ -3,7 +3,7 @@ import Form from 'react-bootstrap/Form';
 
 export default function Todo({ data }) {
   return (
-    <div className="d-flex justify-content-between">
+    <div className="d-flex justify-content-between mb-2">
       <Form.Check // prettier-ignore
         type="checkbox"
         id={`todo-${data.id}`}
