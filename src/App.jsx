@@ -21,6 +21,23 @@ function App() {
     setTodo((prev) => [...prev, { id: nextId, title: _title, checked: false }]);
   };
 
+  const checkUpdate = (_id, _value) => {
+    /**
+     * _id와 일치하는 todo 배열에서 원소를 변수명 target에 할당
+     * todo도 업데이트
+     */
+    setTodo((prev) =>
+      prev.map((p) =>
+        p.id === _id
+          ? {
+              ...p,
+              checked: _value,
+            }
+          : p,
+      ),
+    );
+  };
+
   return (
     <>
       <div className="container">
@@ -43,7 +60,7 @@ function App() {
         </Form>
         <hr />
         {todo.map((item, idx) => (
-          <Todo key={idx} data={item} />
+          <Todo key={idx} data={item} checkUpdate={checkUpdate} />
         ))}
       </div>
     </>
