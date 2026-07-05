@@ -38,6 +38,10 @@ function App() {
     );
   };
 
+  const deleteTodo = (_id) => {
+    setTodo((prev) => prev.filter((p) => p.id !== _id));
+  };
+
   return (
     <>
       <div className="container">
@@ -60,7 +64,7 @@ function App() {
         </Form>
         <hr />
         {todo.map((item, idx) => (
-          <Todo key={idx} data={item} checkUpdate={checkUpdate} />
+          <Todo key={idx} data={item} checkUpdate={checkUpdate} deleteTodo={deleteTodo} />
         ))}
       </div>
     </>

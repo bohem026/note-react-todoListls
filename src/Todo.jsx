@@ -13,7 +13,12 @@ export default function Todo({ data, checkUpdate, deleteTodo }) {
   };
 
   const deleteItem = () => {
-    // 정말 삭제할까요?
+    // 정말로 삭제할까요?
+    if (window.confirm('정말로 삭제할까요?')) {
+      deleteTodo(data.id);
+    } else {
+      alert('삭제가 취소되었습니다');
+    }
   };
 
   return (
