@@ -1,11 +1,10 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 
 export default function Todo({ data, checkUpdate, deleteTodo, updateTodo }) {
   const [isChecked, setIsChecked] = useState(data.checked);
   const [mode, setMode] = useState('read');
-  const inputRef = useRef(null);
   const [title, setTitle] = useState(data.title);
 
   const handleChecked = () => {
@@ -59,12 +58,11 @@ export default function Todo({ data, checkUpdate, deleteTodo, updateTodo }) {
           onSubmit={(e) => {
             e.preventDefault();
             updateTodo(data.id, title);
-            inputRef.current.value = '';
-            // e.target.reset();
+            setMode('read');
           }}
         >
           <Form.Group className="mb-3" controlId="todoInput">
-            <Form.Control ref={inputRef} type="text" name="todo" value={title} onChange={handleChange} />
+            <Form.Control type="text" name="todo" value={title} onChange={handleChange} />
           </Form.Group>
           <div className="d-flex gap-2">
             <Button type="submit" variant="primary" size="sm">
